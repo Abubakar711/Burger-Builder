@@ -33,8 +33,8 @@ export const createOrder = async (req, res) => {
 
 export const getOrders = async (req, res) => {
     try {
-        const order = await Order.find({ user: req.user.id })
-        res.staus(200).json(order)
+        const order = await Order.find({ user: req.user._id })
+        res.status(200).json(order)
     } catch (error) {
         res.status(400).json({
             status: true,

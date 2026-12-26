@@ -1,5 +1,5 @@
-import mongoose from "mongoose";
-
+import mongoose, { Mongoose } from "mongoose";
+import 'mongoose-type-email';
 const orderSchema = mongoose.Schema({
     user:
     {
@@ -9,10 +9,10 @@ const orderSchema = mongoose.Schema({
     },
     ingredients:
     {
-        salad: { type: Number, default: 0 },
-        zinger: { type: Number, default: 0 },
-        cheese: { type: Number, default: 0 },
-        meat: { type: Number, default: 0 },
+        salad: { type: Number, default: 0, max: 5 },
+        zinger: { type: Number, default: 0, max: 5 },
+        cheese: { type: Number, default: 0, max: 5 },
+        meat: { type: Number, default: 0, max: 5 },
     },
     totalPrice:
     {
@@ -27,7 +27,7 @@ const orderSchema = mongoose.Schema({
             zipCode: { type: String, required: true },
             country: { type: String, required: true },
         },
-        email: { type: String, required: true },
+        email: { type: mongoose.SchemaTypes.Email, required: true },
     },
     deliveryMethod:
     {

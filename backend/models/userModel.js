@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import "mongoose-type-email"
 
 const userSchema = new mongoose.Schema({
     name: {
@@ -6,7 +7,7 @@ const userSchema = new mongoose.Schema({
       required: true,
     },
     email: {
-      type: String,
+      type: mongoose.SchemaTypes.Email,
       required: true,
       unique: true,
     },
