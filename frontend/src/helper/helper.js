@@ -1,5 +1,5 @@
 const configuredBaseUrl = (
-  import.meta.env.VITE_BASE_URL || "http://localhost:3000/api"
+  import.meta.env.VITE_BASE_URL || "/api"
 ).replace(/\/+$/, "");
 export const baseUrl = configuredBaseUrl.endsWith("/api")
   ? configuredBaseUrl
